@@ -1,0 +1,66 @@
+name: Release (next)
+
+# Pre-releases of the 1.0 packages, published under the npm `next` tag.
+#
+# On every push to `next`:
+# - pending changesets: open or update a "version packages" pull request;
+# - that pull request merged: verify, Next smoke build, publish, then push
+#   the tags and create the GitHub releases.
+#
+# `latest` is never touched: the job stops unless `.changeset/pre.json`
+# exists with the tag `next` (`pnpm changeset pre enter next`).
+
+on:
+  push:
+    branches: [next]
+  workflow_dispatch:
+
+concurrency:
+  group: release-next
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: version or publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # version commit, tags and GitHub releases
+      pull-requests: write # the version pull request
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: only publish in pre-release mode, under the next tag
+        run: |
+          if [ ! -f .changeset/pre.json ]; then
+            echo "::error::.changeset/pre.json is missing. Run 'pnpm changeset pre enter next' on this branch first."
+            exit 1
+          fi
+          tag=$(node -p "require('./.changeset/pre.json').tag")
+          mode=$(node -p "require('./.changeset/pre.json').mode")
+          if [ "$tag" != "next" ] || [ "$mode" != "pre" ]; then
+            echo "::error::Changesets is in mode '$mode' with tag '$tag'; this workflow only publishes pre-releases tagged 'next'."
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action@v2
+        with:
+          version-script: pnpm run version-packages
+          publish-script: pnpm release
+          commit-message: 'chore(release): version packages (next)'
+          pr-title: 'chore(release): version packages (next)'
+        env:
+          # Needed only until trusted publishing is set up for all four
+          # packages on npmjs.com (a package must exist before it can be);
+          # then delete the secret and pnpm publishes with OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

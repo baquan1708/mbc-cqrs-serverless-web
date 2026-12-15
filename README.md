@@ -22,12 +22,28 @@ pnpm changeset         # describe a change for the next release
 
 ## Release
 
-Publishing is manual until this repository moves into the GitHub repo:
+### Pre-releases (`next`)
+
+`.github/workflows/release-next.yml` publishes from the `next` branch under the npm tag `next`, so apps on `latest` are not affected.
+
+Once, on `next`:
 
 ```bash
-pnpm changeset version   # applies the pending changesets (the four packages share one version)
-pnpm install             # refreshes the lockfile for the new versions
-pnpm release             # verify + Next smoke build, then changeset publish
+pnpm changeset pre enter next   # versions become 1.0.0-next.N
+```
+
+Then set `"baseBranch": "next"` in `.changeset/config.json` and commit both.
+
+Each change adds a changeset (`pnpm changeset`). On a push to `next` the workflow opens a "version packages" pull request; merging it runs `pnpm verify`, the Next smoke build and `changeset publish`, then pushes the tags and creates the GitHub releases. The workflow refuses to run unless `.changeset/pre.json` has the tag `next`.
+
+npm access: the first publish needs an `NPM_TOKEN` secret (a granular token that can publish to `@mbc-cqrs-serverless`), because trusted publishing can only be set up for a package that exists. Afterwards, add a trusted publisher for each package on npmjs.com (this repository, workflow `release-next.yml`) and delete the secret.
+
+### Stable release
+
+```bash
+pnpm changeset pre exit
+pnpm run version-packages   # applies the pending changesets (the four packages share one version)
+pnpm release                # verify + Next smoke build, then changeset publish
 ```
 
 Each package also builds itself before `pack`/`publish` (`prepack`), so an empty package cannot be published.

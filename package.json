@@ -20,6 +20,7 @@
     "playground:react18": "pnpm use-react 18 && pnpm build && pnpm playground",
     "smoke": "pnpm --filter @mbc-cqrs-serverless/next-smoke build",
     "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
     "release": "pnpm verify && pnpm smoke && changeset publish"
   },
   "devDependencies": {
