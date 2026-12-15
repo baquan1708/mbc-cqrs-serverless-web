@@ -1,0 +1,67 @@
+@custom-variant dark (&:where(.dark, .dark *, [data-mbc-theme='dark'], [data-mbc-theme='dark'] *));
+
+@theme inline {
+  --color-background: var(--mbc-background);
+  --color-foreground: var(--mbc-foreground);
+  --color-card: var(--mbc-card);
+  --color-card-foreground: var(--mbc-card-foreground);
+  --color-popover: var(--mbc-popover);
+  --color-popover-foreground: var(--mbc-popover-foreground);
+  --color-primary: var(--mbc-primary);
+  --color-primary-foreground: var(--mbc-primary-foreground);
+  --color-secondary: var(--mbc-secondary);
+  --color-secondary-foreground: var(--mbc-secondary-foreground);
+  --color-muted: var(--mbc-muted);
+  --color-muted-foreground: var(--mbc-muted-foreground);
+  --color-accent: var(--mbc-accent);
+  --color-accent-foreground: var(--mbc-accent-foreground);
+  --color-destructive: var(--mbc-destructive);
+  --color-destructive-foreground: var(--mbc-destructive-foreground);
+  --color-border: var(--mbc-border);
+  --color-input: var(--mbc-input);
+  --color-ring: var(--mbc-ring);
+  --color-emphasis: var(--mbc-emphasis);
+  --color-emphasis-foreground: var(--mbc-emphasis-foreground);
+  --color-brand: var(--mbc-brand);
+  --color-brand-accent: var(--mbc-brand-accent);
+  --radius-sm: calc(var(--mbc-radius) - 4px);
+  --radius-md: calc(var(--mbc-radius) - 2px);
+  --radius-lg: var(--mbc-radius);
+}
+
+/* Prefixed keyframe names: keyframes are global, so `spin`/`pulse` would collide with the host's. */
+@theme {
+  --animate-spin: mbc-spin 1s linear infinite;
+  --animate-ping: mbc-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: mbc-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce: mbc-bounce 1s infinite;
+
+  @keyframes mbc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes mbc-ping {
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  @keyframes mbc-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+  @keyframes mbc-bounce {
+    0%,
+    100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}

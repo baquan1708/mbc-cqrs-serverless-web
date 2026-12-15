@@ -1,49 +1,62 @@
 {
   "name": "mbc-cqrs-serverless-web",
-  "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
-  "author": "Murakami Business Consulting, Inc.",
-  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.29.2",
+  "engines": {
+    "node": ">=24.13.0"
+  },
   "scripts": {
-    "prepare": "husky",
-    "build": "lerna run build",
-    "dev": "lerna run dev --parallel",
-    "clean": "lerna clean",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "lint": "lerna run lint"
+    "build": "pnpm --filter \"./packages/*\" -r build",
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter \"./packages/*\" --filter \"./apps/*\" -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:package": "pnpm --filter \"./packages/*\" -r check:package",
+    "verify": "pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm check:package",
+    "use-react": "node scripts/use-react.ts",
+    "playground": "pnpm --filter @mbc-cqrs-serverless/playground dev",
+    "playground:react18": "pnpm use-react 18 && pnpm build && pnpm playground",
+    "smoke": "pnpm --filter @mbc-cqrs-serverless/next-smoke build",
+    "changeset": "changeset",
+    "release": "pnpm verify && pnpm smoke && changeset publish"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.8.1",
-    "@commitlint/config-conventional": "^19.8.1",
-    "husky": "^9.1.7",
-    "lerna": "^9.0.0",
-    "lint-staged": "^16.1.2",
-    "prettier": "^3.6.2",
-    "prettier-plugin-tailwindcss": "^0.6.14",
-    "jest": "^29.7.0"
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.0.3",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/node": "^24.19.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "^4.13.0",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.5.28",
+    "postcss-selector-parser": "^7.1.6",
+    "prettier": "^3.9.9",
+    "publint": "^0.3.25",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwindcss": "^4.3.3",
+    "tsdown": "^0.23.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^5.0.3"
   },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
-  },
-  "dependencies": {
-    "@swc/helpers": "^0.5.17"
-  },
-  "overrides": {
-    "picomatch": "^4.0.3",
-    "axios": "^1.16.0",
-    "js-cookie": "^3.0.7",
-    "uuid": "^11.1.1",
-    "postcss": "^8.5.10",
-    "@aws-amplify/api-rest@3.5.18": {
-      "axios": "^1.16.0"
-    },
-    "amazon-cognito-identity-js@6.3.16": {
-      "js-cookie": "^3.0.7"
-    },
-    "typescript": "^5.9.3"
+  "pnpm": {
+    "overrides": {
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "@types/react": "19.3.0",
+      "@types/react-dom": "19.3.0"
+    }
   }
 }

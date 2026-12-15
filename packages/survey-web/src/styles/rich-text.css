@@ -1,0 +1,195 @@
+/* Our look for rich text, after Quill's own theme in the same layer. Not part
+   of index.css: scripts/build-css.ts appends it. Selectors match the weight of
+   the Quill rules they replace, which are scoped to the same element. */
+
+/* Quill's link blue, moved towards the text colour: it is too dark in dark mode. */
+[data-mbc-rich-text] .ql-snow a {
+  color: color-mix(in srgb, #06c 60%, var(--mbc-foreground));
+}
+
+/* The editor: a compact box in the theme's colours. */
+[data-mbc-rich-text='editor'] .quill {
+  border: 1px solid var(--mbc-border);
+  border-radius: 6px;
+  background: var(--mbc-background);
+  color: var(--mbc-foreground);
+  transition: border-color 0.15s;
+}
+[data-mbc-rich-text='editor'] .quill:focus-within {
+  border-color: var(--mbc-ring);
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--mbc-border);
+  border-radius: 5px 5px 0 0;
+  background: var(--mbc-muted);
+  font-family: inherit;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-formats {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-formats + .ql-formats {
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid var(--mbc-border);
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow button,
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-color-picker,
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-icon-picker {
+  width: 24px;
+  height: 22px;
+  padding: 3px 4px;
+  border-radius: 4px;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-color-picker,
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-icon-picker {
+  padding: 0;
+}
+[data-mbc-rich-text='editor']
+  .ql-toolbar.ql-snow
+  .ql-color-picker
+  .ql-picker-label,
+[data-mbc-rich-text='editor']
+  .ql-toolbar.ql-snow
+  .ql-icon-picker
+  .ql-picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 4px;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-picker-label {
+  border: 0;
+  border-radius: 4px;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow button:hover,
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow button.ql-active,
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-picker-label:hover,
+[data-mbc-rich-text='editor']
+  .ql-toolbar.ql-snow
+  .ql-expanded
+  .ql-picker-label {
+  background: var(--mbc-border);
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-picker.ql-size {
+  width: 64px;
+  height: 22px;
+  font-size: 12px;
+  font-weight: 400;
+}
+[data-mbc-rich-text='editor']
+  .ql-toolbar.ql-snow
+  .ql-picker.ql-size
+  .ql-picker-label {
+  padding: 0 4px;
+  line-height: 22px;
+}
+[data-mbc-rich-text='editor'] .ql-toolbar.ql-snow .ql-picker-options {
+  border: 1px solid var(--mbc-border);
+  border-radius: 6px;
+  background: var(--mbc-popover);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+}
+
+/* Quill draws icons and picker text in a fixed dark grey. */
+[data-mbc-rich-text='editor'] .ql-snow .ql-picker {
+  color: var(--mbc-foreground);
+}
+[data-mbc-rich-text='editor'] .ql-snow .ql-stroke {
+  stroke: var(--mbc-foreground);
+}
+[data-mbc-rich-text='editor'] .ql-snow .ql-fill,
+[data-mbc-rich-text='editor'] .ql-snow .ql-stroke.ql-fill {
+  fill: var(--mbc-foreground);
+}
+
+/* The size names come from the messages, through the editor's inline style. */
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-label::before,
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-item::before {
+  content: var(--mbc-rte-size-normal);
+}
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-label[data-value='small']::before,
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-item[data-value='small']::before {
+  content: var(--mbc-rte-size-small);
+}
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-label[data-value='large']::before,
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-item[data-value='large']::before {
+  content: var(--mbc-rte-size-large);
+}
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-label[data-value='huge']::before,
+[data-mbc-rich-text='editor']
+  .ql-snow
+  .ql-picker.ql-size
+  .ql-picker-item[data-value='huge']::before {
+  content: var(--mbc-rte-size-huge);
+}
+
+[data-mbc-rich-text='editor'] .ql-container.ql-snow {
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+}
+[data-mbc-rich-text='editor'] .ql-container .ql-editor {
+  min-height: 36px;
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+[data-mbc-rich-text='editor'] .ql-container .ql-editor.ql-blank::before {
+  right: 10px;
+  left: 10px;
+  color: var(--mbc-muted-foreground);
+  font-style: normal;
+}
+[data-mbc-rich-text='editor'] .ql-snow .ql-tooltip {
+  z-index: 20;
+  border: 1px solid var(--mbc-border);
+  border-radius: 6px;
+  background-color: var(--mbc-popover);
+  color: var(--mbc-popover-foreground);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+}
+[data-mbc-rich-text='editor'] .ql-snow .ql-tooltip input[type='text'] {
+  border: 1px solid var(--mbc-border);
+  border-radius: 4px;
+  background: var(--mbc-background);
+  color: inherit;
+}
+
+/* Read-only content: Quill's formats without the editing box around them. */
+[data-mbc-rich-text='content'] .ql-editor {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  line-height: inherit;
+}
+[data-mbc-rich-text='content'] .ql-editor > * {
+  cursor: inherit;
+}
