@@ -26,13 +26,7 @@ pnpm changeset         # describe a change for the next release
 
 `.github/workflows/release-next.yml` publishes from the `next` branch under the npm tag `next`, so apps on `latest` are not affected.
 
-Once, on `next`:
-
-```bash
-pnpm changeset pre enter next   # versions become 1.0.0-next.N
-```
-
-Then set `"baseBranch": "next"` in `.changeset/config.json` and commit both.
+The branch is already in pre-release mode (`.changeset/pre.json`, entered with `pnpm changeset pre enter next`), and `"baseBranch"` in `.changeset/config.json` is `next`; versions become `1.0.0-next.N`.
 
 Each change adds a changeset (`pnpm changeset`). On a push to `next` the workflow opens a "version packages" pull request; merging it runs `pnpm verify`, the Next smoke build and `changeset publish`, then pushes the tags and creates the GitHub releases. The workflow refuses to run unless `.changeset/pre.json` has the tag `next`.
 
